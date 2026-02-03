@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SVG Drawing Tool</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fce7f3;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    svg {
+      background: white;
+      border-radius: 10px;
+      cursor: crosshair;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      background: #111827;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>SVG Drawing Tool</h2>
+  <button onclick="undo()">Undo</button>
+  <br><br>
+
+  <svg id="canvas" width="600" height="400"></svg>
+
+  <script>
+    const svg = document.getElementById("canvas");
+    let drawing = false;
+    let lines = [];
+    let currentLine;
+
+    svg.addEventListener("mousedown", function (e) {
+      drawing = true;
+      currentLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      currentLine.setAttribute("x1", e.offsetX);
+      currentLine.setAttribute("y1", e.offsetY);
+      currentLine.setAttribute("x2", e.offsetX);
+      currentLine.setAttribute("y2", e.offsetY);
+      currentLine.setAttribute("stroke", "blue");
+      currentLine.setAttribute("stroke-width", 3);
+      svg.appendChild(currentLine);
+      lines.push(currentLine);
+    });
+
+    svg.addEventListener("mousemove", function (e) {
+      if (!drawing) return;
+      currentLine.setAttribute("x2", e.offsetX);
+      currentLine.setAttribute("y2", e.offsetY);
+    });
+
+    svg.addEventListener("mouseup", function () {
+      drawing = false;
+    });
+
+    function undo() {
+      const last = lines.pop();
+      if (last) svg.removeChild(last);
+    }
+  </script>
+
+</body>
+</html>
